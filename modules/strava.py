@@ -31,13 +31,44 @@ def fetch_act():
     return acts
 
 # get today's date and check if it is equal to the date in the activity to filter activites that the user engaged in today
-today = date.today()
+# today = date.today()
+today = date.fromordinal(date.today().toordinal() - 1)
 runs_today = []
 activities = fetch_act()
 
 for run in activities:
-    run_date = date.fromisoformat(run["start_date"][:10])
+    run_date = date.fromisoformat(run["start_date_local"][:10])
 
-    if (today.day == run_date.day):
+    if ((today.year == run_date.year)
+        and (today.month == run_date.month)
+        and (today.day == run_date.day) 
+        and (run["type"] == "Run")):
         runs_today.append(run)
 
+def last_month_data():
+    return activities
+
+def og_data():
+    return runs_today
+
+def simp_data(runs=runs_today):
+    run_data = []
+    for sing_run in runs_today:
+        pace_per_km = sing_run["moving_time"] / (sing_run["distance"] / 1000)
+        mins, secs = divmod(round(pace_per_km), 60)
+        pace = f"{mins}:{secs:02d}"
+        run_data.append({
+            "id": sing_run["id"],
+            "name": sing_run["name"],
+            "date": sing_run["start_date_local"][:10],
+            "distance": (sing_run["distance"] / 1000),
+            "moving_time": (sing_run["moving_time"] / 60),
+            "average_pace": pace,
+            "low_elev": sing_run["elev_low"],
+            "high_elev": sing_run["elev_high"],
+        })
+
+    return run_data
+
+for sim_data in simp_data():
+    print(sim_data)
