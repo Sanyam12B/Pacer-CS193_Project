@@ -18,34 +18,34 @@ The program takes in the data from Strava every day (provided by the Strava API)
 
 ## Setup
 
-Steps to get the repo cloned and running.
+### Steps to get the repo cloned and running.
 
 ```bash
 git clone https://github.com/Sanyam12B/Pacer-CS193_Project.git
 cd Pacer-CS193_Project
 ```
 
-Create a virtual environment
+### Create a virtual environment
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-Install the required dependencies
+### Install the required dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a Strava API App
+### Create a Strava API App
 
 1. Go to https://www.strava.com/settings/api
 2. Create the app and name it Pacer
 3. Set the **Authorization Callback Domain** to **localhost**
 4. Copy your **Client ID** and **Client Secret** from the App
 
-Create a .env file in the root directory and fill the following credentials (leave the STRAVA_REFRESH_TOKEN, HF_TOKEN, and RESEND_API_KEY blank for now; next steps will fill it)
+### Create a .env file in the root directory and fill the following credentials (leave the STRAVA_REFRESH_TOKEN, HF_TOKEN, and RESEND_API_KEY blank for now; next steps will fill it)
 
 ```
 STRAVA_CLIENT_ID=
@@ -55,7 +55,7 @@ RESEND_API_KEY=
 RECIPIENT_EMAIL=ENTER YOUR EMAIL HERE
 ```
 
-Generate your Strava refresh token
+### Generate your Strava refresh token
 
 Open the following URL in your browser and Authorize Pacer (replace **YOUR_CLIENT_ID** in the url with the client ID generated in the previous steps):
 
@@ -77,8 +77,9 @@ curl -X POST https://www.strava.com/oauth/token \
 
 After this, you have to copy the value for the **refresh_token** from the JSON response. (This will be shown as **"refresh_token":"YOUR_REFRESH_TOKEN"**). Paste the refresh token into your `.env` file as the value for `STRAVA_REFRESH_TOKEN`
 
-Setting up Ollama (running an AI model locally on your system)
-**- Note - Your system must have 806 MB of RAM available to download the gemma3:1B model locally (a few GB is recommended to be safe)**
+### Setting up Ollama (running an AI model locally on your system)
+
+- **Note - Your system must have 806 MB of RAM available to download the gemma3:1B model locally (a few GB is recommended to be safe)**
 - You can replace the `MODEL` in the `ai_coach.py` file with any model of your choice depending on the specifications of your machine. The gemma3:1B model has been used here for the sake of speed and testing.
 
 1. download the installer from "https://ollama.com/download"
@@ -103,13 +104,13 @@ ollama list
 
 5. Create an API key on "https://ollama.com/settings/keys". Subsequently, paste it in the `.env` file in the `OLLAMA_API_KEY` section.
 
-Using Resend to send emails
+### Using Resend to send emails
 
 1. Go on "https://resend.com/" and create an account.
 
 2. Create an API Key an paste it in the `RESEND_API_KEY` in the `.env` file.
 
-3. Paste the email you signed up to Resend with in the slot that says `ENTER YOUR EMAIL HERE`
+3. Paste the email you signed up to Resend with in the slot that says `ENTER YOUR EMAIL HERE` in the `.env` file
 
 ## Usage
 
