@@ -6,6 +6,7 @@ from modules.ai_coach import message_for_model, user_rec
 import os
 import json
 from dotenv import load_dotenv
+from modules.email_sender import build_email, send_email
 
 load_dotenv()
 
@@ -30,6 +31,9 @@ def main():
     res = user_rec(message=message)
     data = json.loads(res)
     save_sums(data)
+
+    message_html = build_email(data['analysis'], data['next_day_plan'])
+    send_email(message_html)
 
     
 

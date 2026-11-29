@@ -69,6 +69,3 @@ def simp_data(runs=runs_today):
         })
 
     return run_data
-
-for sim_data in simp_data():
-    print(sim_data)
