@@ -32,7 +32,7 @@ def fetch_act():
 
 # get today's date and check if it is equal to the date in the activity to filter activites that the user engaged in today
 # today = date.today()
-today = date.fromordinal(date.today().toordinal() - 1)
+today = date.today()
 runs_today = []
 activities = fetch_act()
 

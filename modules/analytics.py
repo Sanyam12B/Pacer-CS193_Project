@@ -4,7 +4,7 @@ import pandas as pd
 def last_seven_days(runs):
     cutoff = (date.today() - timedelta(days=7)).isoformat()
 
-    last_7_days = [run for run in runs if run["date"] > cutoff]
+    last_7_days = [run for run in runs if run["start_date_local"] > cutoff]
 
     today = date.today().isoformat()
     df = pd.DataFrame(last_7_days)
@@ -19,7 +19,7 @@ def last_seven_days(runs):
                 "long_run": 0,
         }
     
-    today_run = df[df["date"] == today]
+    today_run = df[df["start_date_local"] == today]
 
     total_km = (df["distance"].sum()) / 1000
     total_moving_time = (df["moving_time"].sum())
@@ -29,10 +29,10 @@ def last_seven_days(runs):
 
     return {
         "ran_today": not today_run.empty,
-        "today_km": ((today_run["distance"].sum()) / 1000),
-        "week_km": total_km,
-        "weekly_moving_time": (total_moving_time / 60),
+        "today_km": float(((today_run["distance"].sum()) / 1000)),
+        "week_km": float(total_km),
+        "weekly_moving_time": float((total_moving_time / 60)),
         "runs_this_week": int(len(df)),
         "avg_pace_week": pace,
-        "long_run": (df["distance"].max() / 1000),
+        "long_run": float((df["distance"].max() / 1000)),
     }

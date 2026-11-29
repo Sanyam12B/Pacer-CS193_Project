@@ -1,5 +1,5 @@
 pandas
 requests
-huggingface_hub
 python-dotenv
 datetime
+ollama
